@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reclamation Protocol | Executive Trauma Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography Upgrade for Luxury Feel */
+        h1, h2, h3, h4, blockquote, .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Color Palette: "Grounded Luxury" */
+        :root {
+            --color-bg: #FAFAF9;      /* Stone-50 */
+            --color-surface: #FFFFFF;
+            --color-accent: #9F8878;  /* Muted Clay/Taupe */
+            --color-dark: #2C2825;    /* Soft Black/Charcoal */
+            --color-green: #5E695E;   /* Deep Sage */
+        }
+
+        .text-accent { color: var(--color-accent); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-dark { color: var(--color-dark); }
+        .bg-dark { background-color: var(--color-dark); }
+        .bg-sage { background-color: var(--color-green); }
+
+        /* Smooth Fade Up Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Luxury Button Style */
+        .btn-luxury {
+            transition: all 0.4s ease;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-luxury:hover::after {
+            left: 100%;
+        }
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(159, 136, 120, 0.3);
+        }
+
+        /* Urgency Bar Animation */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .pulse-dot {
+            animation: pulse-soft 2s infinite;
+        }
+        
+        /* Modal Styles */
+        #application-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #application-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #application-modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAF9] text-[#2C2825] antialiased selection:bg-[#9F8878] selection:text-white">
+
+    <!-- SCARCITY BAR (Sticky Top) -->
+    <div class="bg-[#2C2825] text-white text-xs md:text-sm py-2.5 text-center tracking-wide z-50 sticky top-0">
+        <div class="flex justify-center items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
+            <span class="font-medium uppercase opacity-90">Current Roster Status:</span>
+            <span class="font-bold text-[#D4C5BC]">Only 2 Private Spots Remaining for March Intake.</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full bg-white/90 backdrop-blur-md border-b border-[#E5E5E5] py-5 relative z-40">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-medium tracking-tight serif-font text-[#2C2825]">
+                [Coach Name] <span class="text-[#9F8878] italic text-lg">Private Practice</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-widest uppercase text-gray-500">
+                <a href="#methodology" class="hover:text-[#9F8878] transition">The Protocol</a>
+                <a href="#investment" class="hover:text-[#9F8878] transition">The Investment</a>
+                <a href="#testimonials" class="hover:text-[#9F8878] transition">Results</a>
+            </div>
+            <button onclick="openModal()" class="bg-[#2C2825] text-white px-6 py-3 rounded-sm text-xs font-bold tracking-[0.15em] uppercase hover:bg-[#9F8878] transition duration-300">
+                Apply for Candidacy
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-32 md:pt-32 md:pb-40 px-6 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block py-1 px-3 border border-[#9F8878]/30 text-[#9F8878] text-[10px] font-bold tracking-[0.3em] uppercase mb-6 fade-in-up">
+                For High-Performing Leaders & Creatives
+            </span>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl leading-[1.1] mb-8 text-[#2C2825] font-normal fade-in-up delay-100">
+                You’ve Mastered Success. <br>
+                <span class="italic text-[#9F8878]">Now Master Peace.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed fade-in-up delay-200 font-light">
+                The anxiety, the imposter syndrome, the inability to shut off—it's not a personality flaw. It's a trauma response. Access the <span class="font-semibold">Executive Recovery Protocol</span> to heal the root and reclaim your life.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-5 fade-in-up delay-300">
+                <button onclick="openModal()" class="btn-luxury bg-[#9F8878] text-white px-10 py-5 rounded-sm text-sm font-bold tracking-widest uppercase shadow-xl shadow-[#9F8878]/20">
+                    Apply for Private Coaching
+                </button>
+                <a href="#methodology" class="px-10 py-5 rounded-sm text-sm font-bold tracking-widest uppercase border border-gray-300 text-gray-500 hover:border-[#2C2825] hover:text-[#2C2825] transition">
+                    View The Methodology
+                </a>
+            </div>
+            
+            <p class="mt-6 text-xs text-gray-400 tracking-wide uppercase fade-in-up delay-300">
+                <i class="fas fa-lock mr-2"></i> 100% Confidential & Private
+            </p>
+        </div>
+
+        <!-- Luxurious Background Element -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#F2EBE6] rounded-full blur-[120px] -z-10 opacity-60"></div>
+    </header>
+
+    <!-- The "Why Now" Urgency Section -->
+    <section class="py-24 bg-white border-y border-[#F0F0F0]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl serif-font mb-6 text-[#2C2825]">The Cost of Waiting is Higher Than You Think</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        You are operating at 110% capacity, but your nervous system is running on fumes. The "I'll deal with it later" mentality is a debt that eventually comes due—often in the form of burnout, divorce, or health collapse.
+                    </p>
+                    <div class="space-y-4 mt-8">
+                        <div class="flex items-center gap-4 p-4 bg-[#FAFAF9] border-l-2 border-[#9F8878]">
+                            <i class="fas fa-chart-line text-[#9F8878]"></i>
+                            <p class="text-sm text-gray-700"><span class="font-bold">Opportunity Cost:</span> How much revenue/creativity are you losing to brain fog?</p>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-[#FAFAF9] border-l-2 border-[#9F8878]">
+                            <i class="fas fa-heart-broken text-[#9F8878]"></i>
+                            <p class="text-sm text-gray-700"><span class="font-bold">Relational Cost:</span> Are you truly present with your family, or just physically there?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[#2C2825] text-white p-10 md:p-12 rounded-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl serif-font mb-4 text-[#D4C5BC] italic">"I wish I had started sooner."</h3>
+                        <p class="text-gray-300 mb-8 font-light leading-relaxed">
+                            "I spent 5 years and over $40k on talk therapy. I understood my trauma intellectually, but I still felt broken. Working with [Coach Name] shifted more in 3 months than those 5 years combined."
+                        </p>
+                        <div class="flex items-center gap-4 border-t border-gray-700 pt-6">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full grayscale" alt="Client">
+                            <div>
+                                <p class="text-sm font-bold uppercase tracking-wider">Elena R.</p>
+                                <p class="text-xs text-gray-500">CEO, Tech Founder</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative Quote Mark -->
+                    <div class="absolute top-4 right-4 text-9xl font-serif text-white opacity-5 pointer-events-none">"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Methodology (Justifying the Price) -->
+    <section id="methodology" class="py-24 bg-[#FAFAF9]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-4xl md:text-5xl serif-font mb-4">The Executive Recovery Protocol</h2>
+                <p class="text-gray-500">
+                    This is not "pay-per-hour" therapy. This is a comprehensive, concierge-level intervention designed to rewire your nervous system for sustainable high performance.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-white p-10 shadow-sm hover:shadow-xl transition duration-500 group border-t-4 border-transparent hover:border-[#9F8878]">
+                    <div class="w-12 h-12 bg-[#F2EBE6] rounded-full flex items-center justify-center text-[#9F8878] text-lg mb-6 group-hover:scale-110 transition">I</div>
+                    <h3 class="text-2xl serif-font mb-4">Somatic Recalibration</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        We move beyond mindset. We use advanced somatic tools to release trauma stored in the fascia and nervous system, stopping anxiety attacks at the physiological root.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide font-medium">
+                        <li>• Vagus Nerve Toning</li>
+                        <li>• Nervous System Mapping</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white p-10 shadow-sm hover:shadow-xl transition duration-500 group border-t-4 border-transparent hover:border-[#9F8878]">
+                    <div class="w-12 h-12 bg-[#F2EBE6] rounded-full flex items-center justify-center text-[#9F8878] text-lg mb-6 group-hover:scale-110 transition">II</div>
+                    <h3 class="text-2xl serif-font mb-4">Inner Child Integration</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        We identify the specific childhood wounds driving your perfectionism and people-pleasing. You learn to reparent yourself, creating an internal safety that no external success can provide.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide font-medium">
+                        <li>• Timeline Regression</li>
+                        <li>• Parts Work (IFS Informed)</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white p-10 shadow-sm hover:shadow-xl transition duration-500 group border-t-4 border-transparent hover:border-[#9F8878]">
+                    <div class="w-12 h-12 bg-[#F2EBE6] rounded-full flex items-center justify-center text-[#9F8878] text-lg mb-6 group-hover:scale-110 transition">III</div>
+                    <h3 class="text-2xl serif-font mb-4">Sovereign Leadership</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        We translate your healing into leadership. Learn to set boundaries without guilt, communicate with clarity, and lead your team (and family) from a place of grounded authority.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide font-medium">
+                        <li>• Boundary Architecture</li>
+                        <li>• Relational Mastery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Scarcity & Pricing Anchor -->
+    <section id="investment" class="py-24 bg-[#2C2825] text-white relative overflow-hidden">
+        <!-- Luxury Background texture -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#5E695E 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl serif-font mb-6">Exclusive Private Container</h2>
+            <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                Because of the intense, high-touch nature of this work, I strictly cap my roster at <strong>5 Private Clients</strong> at any given time. This ensures you have my full energy and attention.
+            </p>
+
+            <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-10 md:p-14 rounded-sm max-w-2xl mx-auto">
+                <div class="flex justify-between items-end mb-6 border-b border-gray-700 pb-6">
+                    <div class="text-left">
+                        <h3 class="text-2xl serif-font text-[#D4C5BC]">The 3-Month Intensive</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mt-1">Executive Recovery Package</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-xs text-gray-500 uppercase tracking-wider mb-1">Starting Investment</span>
+                        <span class="text-3xl serif-font">$1,000 <span class="text-sm text-gray-500 font-sans">/ session</span></span>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 text-left mb-10">
+                    <li class="flex items-center gap-3 text-gray-300 text-sm">
+                        <i class="fas fa-check text-[#9F8878]"></i> Bi-Weekly Deep-Dive Sessions (90 Mins)
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300 text-sm">
+                        <i class="fas fa-check text-[#9F8878]"></i> Priority Voxer/Text Access (M-F)
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300 text-sm">
+                        <i class="fas fa-check text-[#9F8878]"></i> Custom Somatic Audio Practices
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300 text-sm">
+                        <i class="fas fa-check text-[#9F8878]"></i> Emergency Regulation Calls (2x)
+                    </li>
+                </ul>
+
+                <button onclick="openModal()" class="w-full btn-luxury bg-[#9F8878] text-white py-5 uppercase tracking-[0.2em] text-xs font-bold rounded-sm hover:bg-[#8A7565]">
+                    Apply for Your Spot
+                </button>
+                
+                <p class="mt-6 text-xs text-gray-500 italic">
+                    <i class="fas fa-exclamation-circle mr-1"></i> 
+                    Applications are reviewed within 24 hours. Not everyone is accepted.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Authority -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2">
+                <!-- Placeholder image with luxury styling -->
+                <div class="relative">
+                    <div class="absolute top-4 left-4 w-full h-full border border-[#9F8878] -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Coach" class="w-full h-auto grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-4xl serif-font mb-6 text-[#2C2825]">Why [Coach Name]?</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    I don't just "hold space." I actively intervene. My methodology combines clinical trauma research with high-performance coaching.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    I specialize in working with leaders, founders, and public figures. I understand the unique pressure of needing to perform while healing. My practice is a fortress of privacy and results.
+                </p>
+                <div class="flex gap-8">
+                    <div>
+                        <span class="block text-3xl serif-font text-[#9F8878]">10+</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-400">Years Exp</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl serif-font text-[#9F8878]">500+</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-400">Lives Changed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#FAFAF9] border-t border-[#E5E5E5] py-12 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h4 class="text-2xl serif-font text-[#2C2825] mb-6">[Coach Name]</h4>
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-8">Executive Trauma Recovery & Somatic Coaching</p>
+            <div class="text-xs text-gray-400">
+                &copy; 2024 [Coach Name] Inc. All Rights Reserved. <br>
+                <span class="opacity-60">Results may vary. This is high-level coaching, not a replacement for psychiatric medication.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APPLICATION MODAL POPUP -->
+    <div id="application-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden bg-[#2C2825]/90 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-lg rounded-sm shadow-2xl relative overflow-hidden">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-[#2C2825] transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <!-- Progress Bar -->
+            <div class="h-1 w-full bg-gray-100">
+                <div class="h-full bg-[#9F8878] w-1/3"></div>
+            </div>
+
+            <div class="p-8 md:p-10">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl serif-font text-[#2C2825] mb-2">Apply for March Intake</h3>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">2 Spots Remaining • High-Priority Waitlist</p>
+                </div>
+
+                <form class="space-y-5" onsubmit="event.preventDefault(); alert('Application Submitted. We will review and contact you within 24 hours if you are a fit.'); closeModal();">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Full Name</label>
+                        <input type="text" required class="w-full border-b border-gray-300 py-2 focus:border-[#9F8878] focus:outline-none transition bg-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Email Address</label>
+                        <input type="email" required class="w-full border-b border-gray-300 py-2 focus:border-[#9F8878] focus:outline-none transition bg-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Primary Challenge</label>
+                        <select class="w-full border-b border-gray-300 py-2 focus:border-[#9F8878] focus:outline-none bg-transparent text-gray-700">
+                            <option>High-Functioning Anxiety</option>
+                            <option>Relationship/Attachment Issues</option>
+                            <option>Burnout / Loss of Self</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Are you ready to invest $3k-$5k in yourself?</label>
+                        <select class="w-full border-b border-gray-300 py-2 focus:border-[#9F8878] focus:outline-none bg-transparent text-gray-700">
+                            <option>Yes, I am ready financially & emotionally.</option>
+                            <option>I need to discuss financing options.</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#2C2825] text-white py-4 mt-4 uppercase tracking-[0.2em] text-xs font-bold hover:bg-[#9F8878] transition duration-300">
+                        Submit Application
+                    </button>
+                </form>
+                
+                <p class="text-[10px] text-center text-gray-400 mt-6">
+                    Your information is 100% confidential.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Script -->
+    <script>
+        function openModal() {
+            document.getElementById('application-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('application-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal on clicking outside
+        document.getElementById('application-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
